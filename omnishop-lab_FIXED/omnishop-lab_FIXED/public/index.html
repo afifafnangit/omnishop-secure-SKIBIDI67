@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset="utf-8"><title>OmniShop Lab</title>
+<h1>OmniShop Lab (vulnerable)</h1>
+<h3>Login</h3>
+<form method="post" action="/login"><input name="username" placeholder="username"> <input name="password" type="password" placeholder="password"> <button>Login</button></form>
+<ul>
+<li><a href="/storefront/product.html#comment=Bagus">Flaw 1: Komen produk</a></li>
+<li><a href="/api/orders/5001/pdf">Flaw 2: Invois 5001</a></li>
+<li><a href="/api/merchant/sales">Flaw 4: Data jualan</a></li>
+<li><a href="/catalog/filter?sort=price">Flaw 5: Katalog</a></li>
+</ul>
+<h3>Flaw 3: Avatar</h3>
+<!-- VULN: semakan jenis fail di client sahaja -->
+<form method="post" action="/merchant/avatar/upload" enctype="multipart/form-data"><input type="file" name="avatar" accept=".png,.jpg"> <button>Upload</button></form>
+<h3>Flaw 6: Akaun payout</h3>
+<form method="post" action="/merchant/settings/bank-account"><input name="bank" placeholder="No. akaun"> <button>Simpan</button></form>

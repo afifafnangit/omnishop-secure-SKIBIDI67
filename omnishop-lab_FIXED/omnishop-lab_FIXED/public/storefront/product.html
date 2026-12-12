@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Produk</title>
+<h1>Keyboard</h1><h3>Komen</h3><div id="comment"></div>
+<script>
+// FLAW 1: DOM XSS
+function show() {
+  const raw = location.hash.replace('#comment=', '');
+  // VULN: data dari URL ditulis terus guna innerHTML
+  document.getElementById('comment').textContent = decodeURIComponent(raw);
+}
+addEventListener('hashchange', show);
+show();
+</script>
